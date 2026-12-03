@@ -1,17 +1,27 @@
-NK MEDIA Billing - Android Studio project
+NK MEDIA Billing - Android APK project
 
-IMPORTANT
-- The original HTML is included unchanged at:
-  app/src/main/assets/index.html
-- This is an Android WebView wrapper around that HTML. It does not redesign or rewrite the billing page.
-- An APK has not been compiled in this environment because the Android SDK / Android Gradle build tools are not installed here.
+The original HTML file is included unchanged at:
+app/src/main/assets/index.html
 
-BUILD APK
-1. Install Android Studio on a computer.
-2. Open this project folder in Android Studio.
-3. Allow Gradle sync and install the requested Android SDK (API 35) if prompted.
-4. Select Build > Build Bundle(s) / APK(s) > Build APK(s).
-5. When the build finishes, choose Locate. The APK will be in:
-   app/build/outputs/apk/debug/app-debug.apk
+The Android app displays that HTML in a WebView. JavaScript, browser local storage,
+and the signature-image file picker are enabled. The HTML page itself is not redesigned.
 
-The app enables JavaScript and local storage for the existing HTML and supports choosing a signature image through its file input.
+BUILD AN APK WITHOUT ANDROID STUDIO (CLOUD BUILD)
+1. Download and extract this ZIP.
+2. In a browser, sign in to GitHub and create a new empty repository.
+3. Upload all files and folders from the extracted project into the repository's main branch.
+   Make sure the .github/workflows/build-apk.yml file is included.
+4. Open the repository's Actions tab. Select "Build NK MEDIA Billing APK".
+5. Tap "Run workflow" (or wait for the automatic build after uploading).
+6. When the workflow succeeds, open that run and download the artifact named
+   "NK-MEDIA-Billing-APK". It contains app-debug.apk.
+7. On your Android phone, open the downloaded APK and allow installation from
+   that source if Android asks. Then install.
+
+NOTES
+- No Android Studio is needed for this cloud-build method.
+- GitHub account and internet access are required.
+- This workflow creates a debug APK suitable for direct testing/installation.
+- An APK is not included in this ZIP because this environment does not have the
+  Android SDK/build tools needed to compile it locally.
+- The uploaded HTML is preserved byte-for-byte in app/src/main/assets/index.html.
